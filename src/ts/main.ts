@@ -1192,6 +1192,33 @@ if (calendarNextBtn) {
   });
 }
 
+// Position the calendar where there is enough room on desktop and large screens.
+function positionDatePickerCalendar(): void {
+  if (!datePickerBtn || !datePickerCalendar) return;
+
+  // Keep the existing placement on small screens.
+  if (!window.matchMedia("(min-width: 640px)").matches) {
+    datePickerCalendar.classList.add("bottom-full", "mb-2");
+    datePickerCalendar.classList.remove("top-full", "mt-2");
+    return;
+  }
+
+  // On desktop, choose the direction with more available space.
+  const buttonRect = datePickerBtn.getBoundingClientRect();
+  const calendarRect = datePickerCalendar.getBoundingClientRect();
+  const gap = 8;
+  const spaceBelow = window.innerHeight - buttonRect.bottom - gap;
+  const spaceAbove = buttonRect.top - gap;
+
+  const shouldOpenAbove =
+    calendarRect.height > spaceBelow && spaceAbove > spaceBelow;
+
+  datePickerCalendar.classList.toggle("bottom-full", shouldOpenAbove);
+  datePickerCalendar.classList.toggle("mb-2", shouldOpenAbove);
+  datePickerCalendar.classList.toggle("top-full", !shouldOpenAbove);
+  datePickerCalendar.classList.toggle("mt-2", !shouldOpenAbove);
+}
+
 // Toggle date picker
 if (datePickerBtn && datePickerCalendar && dateInput) {
   datePickerBtn.addEventListener("click", () => {
@@ -1206,12 +1233,22 @@ if (datePickerBtn && datePickerCalendar && dateInput) {
       }
 
       renderCalendar();
+      datePickerCalendar.classList.remove("hidden");
+      positionDatePickerCalendar();
+    } else {
+      datePickerCalendar.classList.add("hidden");
     }
 
-    datePickerCalendar.classList.toggle("hidden");
     datePickerBtn.setAttribute("aria-expanded", String(isHidden));
   });
 }
+
+// Reposition the calendar if the desktop viewport changes while it is open.
+window.addEventListener("resize", () => {
+  if (datePickerCalendar && !datePickerCalendar.classList.contains("hidden")) {
+    positionDatePickerCalendar();
+  }
+});
 
 // Close date picker
 document.addEventListener("click", (event: MouseEvent) => {
