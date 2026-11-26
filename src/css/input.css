@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dark Mode Input Autofill - Chrome */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active {
+  -webkit-text-fill-color: #f1f5f9 !important;
+  -webkit-box-shadow: 0 0 0 1000px #334155 inset !important;
+  box-shadow: 0 0 0 1000px #334155 inset !important;
+  caret-color: #f1f5f9;
+}
+
+/* Dark Mode Input Autofill - Firefox */
+.dark input:autofill {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Light Mode Input Autofill */
+html:not(.dark) input:-webkit-autofill,
+html:not(.dark) input:-webkit-autofill:hover,
+html:not(.dark) input:-webkit-autofill:focus,
+html:not(.dark) input:-webkit-autofill:active {
+  -webkit-text-fill-color: #334155 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  caret-color: #334155;
+}
+
+/* Firefox Light Mode Autofill */
+html:not(.dark) input:autofill {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+}
+
+/* Hide Number Input Spinners */
+.no-spinner::-webkit-inner-spin-button,
+.no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
