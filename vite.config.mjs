@@ -1,3 +1,4 @@
+
 import { defineConfig } from "vite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputFile = path.resolve(__dirname, "dist/main.js");
 
 export default defineConfig({
+    base: "/Expense_Tracker/",
+
     build: {
         outDir: "vite-build",
     },
