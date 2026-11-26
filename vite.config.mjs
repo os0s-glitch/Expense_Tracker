@@ -10,7 +10,7 @@ export default defineConfig({
     base: "/Expense_Tracker/",
 
     build: {
-        outDir: "vite-build",
+        outDir: "docs",
     },
 
     plugins: [
